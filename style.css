@@ -232,6 +232,32 @@ section {
     section {
         padding: 2rem 1rem;
     }
+    
+    /* Mobile: Keep object centered, text below */
+    #section2 .grid,
+    #section3 .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+    
+    #section2 .content-right,
+    #section3 .content-left {
+        order: 2;
+    }
+    
+    #section2 .hidden.md\:block:first-of-type,
+    #section3 .hidden.md\:block {
+        display: none !important;
+    }
+}
+
+/* Tablet: Reduce horizontal movement */
+@media (max-width: 1024px) and (min-width: 769px) {
+    /* Content spacing adjusted for tablet */
+    .content-right,
+    .content-left {
+        max-width: 100%;
+    }
 }
 
 /* Smooth Scrolling Container */

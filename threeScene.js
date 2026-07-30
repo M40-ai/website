@@ -350,9 +350,10 @@ class ThreeScene {
         this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
         this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
-        // Smooth target rotation based on mouse
-        this.targetRotation.x = this.mouse.y * 0.3;
-        this.targetRotation.y = this.mouse.x * 0.3;
+        // Smooth target rotation based on mouse (reduced for subtle effect)
+        // Keep rotation minimal to ensure object stays fully visible
+        this.targetRotation.x = this.mouse.y * 0.15;
+        this.targetRotation.y = this.mouse.x * 0.15;
     }
 
     updateParticles(delta, time) {
@@ -395,16 +396,17 @@ class ThreeScene {
             this.glowPlane.material.uniforms.time.value = elapsed;
         }
 
-        // Animate can rotation (idle)
+        // Animate can rotation (idle) - subtle continuous rotation
         if (this.can) {
-            this.can.rotation.y += delta * 0.2;
+            // Only apply idle rotation when not being controlled by scroll
+            this.can.rotation.y += delta * 0.15;
             
-            // Floating motion
-            this.can.position.y = Math.sin(elapsed * 1.5) * 0.2;
+            // Floating motion (subtle)
+            this.can.position.y = Math.sin(elapsed * 1.2) * 0.15;
             
-            // Mouse interaction (smooth lerp)
-            this.can.rotation.x += (this.targetRotation.x - this.can.rotation.x) * 0.05;
-            this.can.rotation.z += (-this.targetRotation.y - this.can.rotation.z) * 0.05;
+            // Mouse interaction (smooth lerp) - keep minimal for visibility
+            this.can.rotation.x += (this.targetRotation.x - this.can.rotation.x) * 0.03;
+            this.can.rotation.z += (-this.targetRotation.y - this.can.rotation.z) * 0.03;
         }
 
         // Update particles
